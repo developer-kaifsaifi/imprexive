@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -118,11 +118,49 @@ const gradient =
 // ==========================================
 
 export default function Testimonials() {
+  const sectionRef = useRef(null);
+
   const [swiperInstance, setSwiperInstance] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // ==========================================
+  // AUTOPLAY ONLY WHEN SECTION IS VISIBLE
+  // ==========================================
+
+  useEffect(() => {
+    if (!swiperInstance || !sectionRef.current) return;
+
+    const section = sectionRef.current;
+
+    // Stop autoplay initially
+    swiperInstance.autoplay.stop();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          swiperInstance.autoplay.start();
+        } else {
+          swiperInstance.autoplay.stop();
+        }
+      },
+      {
+        threshold: 0.2,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      swiperInstance.autoplay.stop();
+    };
+  }, [swiperInstance]);
+
   return (
-    <section className="w-full overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-14">
+    <section
+      ref={sectionRef}
+      className="w-full bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-14"
+    >
       <div className="mx-auto w-full max-w-[1440px]">
 
         {/* Heading */}
@@ -148,7 +186,7 @@ export default function Testimonials() {
 
           {/* Testimonial Card */}
           <div
-            className="h-auto min-h-[350px] overflow-hidden rounded-2xl text-center text-white shadow-sm lg:h-[400px] lg:min-h-0"
+            className="overflow-hidden rounded-2xl text-center text-white shadow-sm"
             style={{ background: gradient }}
           >
             <Swiper
@@ -166,24 +204,26 @@ export default function Testimonials() {
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
               }}
-              className="w-full lg:h-full"
+              className="w-full"
             >
               {testimonials.map((item) => (
                 <SwiperSlide
                   key={item.id}
-                  className="h-auto lg:h-full"
+                  className="h-auto"
                 >
-                  <div className="flex h-auto w-full flex-col items-center justify-center px-7 py-10 sm:px-12 sm:py-12 lg:h-full lg:px-20 lg:py-10">
+                  <div className="flex h-auto w-full flex-col items-center justify-center px-7 py-10 sm:px-12 sm:py-12 lg:px-20 lg:py-14">
 
                     {/* Feedback */}
                     <div className="mx-auto w-full max-w-[900px] space-y-4 break-words font-dm text-sm leading-6 text-white/95 sm:space-y-5 sm:text-base sm:leading-7">
                       {item.feedback.map((paragraph, index) => (
-                        <p key={index}>{paragraph}</p>
+                        <p key={index}>
+                          {paragraph}
+                        </p>
                       ))}
                     </div>
 
                     {/* Author */}
-                    <div className="mt-6 flex w-full shrink-0 flex-col items-center">
+                    <div className="mt-7 flex w-full shrink-0 flex-col items-center">
                       <h3 className="font-manrope text-base font-bold sm:text-lg">
                         {item.name}
                       </h3>
