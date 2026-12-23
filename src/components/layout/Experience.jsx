@@ -404,12 +404,12 @@ function ExperienceCard({ item, reduceMotion }) {
         {/* EVENT DETAILS */}
         <div className="flex flex-1 flex-col px-2 pb-3 pt-4">
           {/* TITLE */}
-          <h3 className="min-h-[52px] font-manrope text-base font-bold leading-snug text-[#101010] transition-colors duration-300 group-hover:text-[#8734D8] sm:text-lg">
+          <h3 className="min-h-[22px] font-manrope text-base font-bold leading-snug text-[#101010] transition-colors duration-300 group-hover:text-[#8734D8] sm:text-lg">
             {item.title}
           </h3>
 
           {/* DESCRIPTION */}
-          <p className="mt-2 line-clamp-3 min-h-[60px] font-dm text-xs leading-relaxed text-[#737D8D] sm:text-sm">
+          <p className="mt-1 line-clamp-3 min-h-[60px] font-dm text-xs leading-relaxed text-[#737D8D] sm:text-sm">
             {item.description}
           </p>
         </div>
