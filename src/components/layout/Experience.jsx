@@ -18,7 +18,7 @@ const experiences = [
   {
     category: "Salesforce",
     type: "Celebrations",
-    title: "Salesforce Circle of Trust Executive Dinner 2026",
+    title: "Salesforce Executive Dinner 2026",
     description:
       "An intimate executive dinner featuring bespoke event branding, thoughtfully curated dining and elevated hospitality.",
     images: [
