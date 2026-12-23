@@ -1,4 +1,3 @@
-
 import { useRef, useState } from "react";
 import {
   motion,
@@ -17,8 +16,11 @@ import "swiper/css";
 
 const experiences = [
   {
-    category: "Salesforce Executive Dinner",
+    category: "Salesforce",
     type: "Celebrations",
+    title: "Salesforce Circle of Trust Executive Dinner 2026",
+    description:
+      "An intimate executive dinner featuring bespoke event branding, thoughtfully curated dining and elevated hospitality.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/f_auto,q_auto,w_1200,c_limit/v1797913544/01-Circle-of-Trust-Entrance-HD.jpg.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/f_auto,q_auto,w_1200,c_limit/v1797913543/03-Circle-of-Trust-Team-HD.jpg.webp",
@@ -28,8 +30,11 @@ const experiences = [
     ],
   },
   {
-    category: "Etihad Charlotte Event",
+    category: "Etihad Charlotte",
     type: "Celebrations",
+    title: "Etihad – 15 Years in Bengaluru 2026",
+    description:
+      "Celebrating 15 years of Etihad in Bengaluru with a memorable brand experience inspired by its Beyond Borders spirit.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913547/etihad-1.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913546/etihad-2.webp",
@@ -39,8 +44,11 @@ const experiences = [
     ],
   },
   {
-    category: "Dev Rev GFF Booth",
+    category: "DevRev",
     type: "Business",
+    title: "DevRev at Global FinTech Fest 2026",
+    description:
+      "A striking exhibition booth experience designed to showcase DevRev's CX innovations and spark meaningful conversations.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913547/07-DevRev-Booth-ICICI-HD.jpg.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913547/06-DevRev-Booth-CX-HD.jpg.webp",
@@ -49,8 +57,11 @@ const experiences = [
     ],
   },
   {
-    category: "Salesforce Booth",
+    category: "Salesforce",
     type: "Business",
+    title: "Salesforce Exhibition Booth 2026",
+    description:
+      "An engaging exhibition environment showcasing the Agentic Financial Enterprise through interactive experiences and impactful booth design.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913542/SF_1.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913543/SF_2.webp",
@@ -58,8 +69,11 @@ const experiences = [
     ],
   },
   {
-    category: "Salesforce Ai Summit",
+    category: "Salesforce",
     type: "Business",
+    title: "Salesforce AI Summit 2026",
+    description:
+      "A dynamic event experience bringing AI innovation closer to audiences through engaging showcases and interactive brand experiences.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913544/09-Agentforce-Booth-Welcome-HD.jpg.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913543/11-Agentforce-Booth-Slack-HD.jpg.webp",
@@ -67,8 +81,11 @@ const experiences = [
     ],
   },
   {
-    category: "OPPo Study tour 2026",
+    category: "OPPO",
     type: "Brand experiences",
+    title: "OPPO Study Tour 2026",
+    description:
+      "Giving students a closer look at OPPO through an engaging, brand-led learning and discovery experience.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913545/03-OPPO-Study-Tour-Students-HD.jpg.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913545/05-OPPO-Study-Tour-Arrival-HD.jpg.webp",
@@ -76,24 +93,33 @@ const experiences = [
     ],
   },
   {
-    category: "RIB Unite India",
+    category: "RIB",
     type: "Business",
-    images: [
-      "/assets/images-webp/RIB/01-RIB-Unite-India-Panel-HD.jpg.webp",
-      "/assets/images-webp/RIB/02-RIB-Unite-India-Group-HD.jpg.webp",
-    ],
-  },
-  {
-    category: "Autodesk Tech Connect",
-    type: "Business",
+    title: "RIB Unite India 2026",
+    description:
+      "Bringing industry leaders together for insightful discussions, knowledge sharing and meaningful business connections.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913545/02-RIB-Unite-India-Group-HD.jpg.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913545/01-RIB-Unite-India-Panel-HD.jpg.webp",
     ],
   },
   {
-    category: "Akamai EXCLUSIVE EXECUTIVE EXPERIENCE",
+    category: "Autodesk",
     type: "Business",
+    title: "Autodesk Tech Connect 2026",
+    description:
+      "Connecting the Autodesk community through an engaging technology conference featuring expert insights and knowledge exchange.",
+    images: [
+      "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913548/autodesk-1.webp",
+      "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913548/autodesk-2.webp",
+    ],
+  },
+  {
+    category: "Akamai",
+    type: "Business",
+    title: "Akamai Exclusive Executive Experience 2026",
+    description:
+      "An exclusive executive gathering pairing curated culinary experiences with meaningful conversations around digital security.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913547/akamai-2.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913547/akamai-1.webp",
@@ -101,8 +127,11 @@ const experiences = [
     ],
   },
   {
-    category: "TrendAI Spark Event",
+    category: "TrendAI",
     type: "Business",
+    title: "TrendAI Spark 2026",
+    description:
+      "A high-energy event experience exploring the future of AI security through impactful staging and engaging content.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913542/1.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913544/3.webp",
@@ -110,8 +139,11 @@ const experiences = [
     ],
   },
   {
-    category: "ServiceNow AI Day",
+    category: "ServiceNow",
     type: "Business",
+    title: "ServiceNow AI Day 2026",
+    description:
+      "Exploring enterprise AI possibilities through business-focused discussions, technology showcases and meaningful industry engagement.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913540/SN-1.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913540/SN-2.webp",
@@ -120,16 +152,22 @@ const experiences = [
     ],
   },
   {
-    category: "GFF Cockroach DB Booth",
+    category: "CockroachDB",
     type: "Business",
+    title: "CockroachDB at Global FinTech Fest 2026",
+    description:
+      "Making a bold exhibition statement with striking anamorphic visuals and an attention-grabbing booth experience.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913548/CBD-1.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913548/CBD-2.webp",
     ],
   },
   {
-    category: "Herbalife FBB",
+    category: "Herbalife",
     type: "Celebrations",
+    title: "Herbalife Future Business Builders 2026",
+    description:
+      "Recognising entrepreneurial spirit and achievement through an engaging celebration of Herbalife's Future Business Builders.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913546/HL-1.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913546/HL-2.webp",
@@ -138,8 +176,11 @@ const experiences = [
     ],
   },
   {
-    category: "Etihad x Tolly Gala Night Event",
+    category: "EtihadxTolly",
     type: "Celebrations",
+    title: "Etihad x Tolly Gala Night 2026",
+    description:
+      "An elegant gala evening brought to life with live entertainment, vibrant event production and curated hospitality.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913541/tolly-1.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913541/tolly-2.webp",
@@ -148,8 +189,11 @@ const experiences = [
     ],
   },
   {
-    category: "Etihad F1 Activation",
+    category: "Etihad",
     type: "Brand experiences",
+    title: "Etihad Formula 1 Brand Activation 2026",
+    description:
+      "Bringing the excitement of Formula 1 to audiences through an interactive racing experience.",
     images: [
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913541/F1-1.webp",
       "https://res.cloudinary.com/wqwbfkm4/image/upload/v1797913540/F1-3.webp",
@@ -184,7 +228,6 @@ function AnimatedImage({ src, alt, reduceMotion }) {
 
   return (
     <div className="relative h-[240px] w-full overflow-hidden bg-[#F4F5F8] sm:h-[260px] lg:h-[280px]">
-
       {/* Skeleton */}
       <AnimatePresence>
         {!loaded && !error && (
@@ -236,6 +279,9 @@ function AnimatedImage({ src, alt, reduceMotion }) {
 // ==========================================
 // EXPERIENCE CARD
 // ==========================================
+// ==========================================
+// EXPERIENCE CARD
+// ==========================================
 
 function ExperienceCard({ item, reduceMotion }) {
   const swiperRef = useRef(null);
@@ -279,6 +325,17 @@ function ExperienceCard({ item, reduceMotion }) {
         y: reduceMotion ? 0 : -18,
         scale: reduceMotion ? 1 : 0.97,
       }}
+      whileHover={
+        reduceMotion
+          ? {}
+          : {
+              y: -7,
+              transition: {
+                duration: 0.35,
+                ease: [0.22, 1, 0.36, 1],
+              },
+            }
+      }
       transition={{
         opacity: {
           duration: reduceMotion ? 0 : 0.35,
@@ -292,60 +349,75 @@ function ExperienceCard({ item, reduceMotion }) {
         },
         layout: {
           duration: reduceMotion ? 0 : 0.45,
-          ease: [0.22, 1, 0.36, 1],
         },
       }}
-      className="min-w-0"
+      className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#E9E9EF] bg-white p-2 transition-all duration-500 hover:border-[#B52BB5]/50 hover:shadow-[0_18px_45px_rgba(115,52,228,0.10)]"
     >
+      {/* GRADIENT HOVER BACKGROUND */}
       <div
-        className="group relative overflow-hidden rounded-sm bg-[#F4F5F8]"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        <Swiper
-          modules={[Autoplay]}
-          onSwiper={(instance) => {
-            swiperRef.current = instance;
-            instance.autoplay?.stop();
-          }}
-          slidesPerView={1}
-          spaceBetween={0}
-          loop={item.images.length > 1}
-          watchSlidesProgress
-          lazyPreloadPrevNext={1}
-          speed={900}
-          autoplay={{
-            delay: 1600,
-            disableOnInteraction: false,
-          }}
-          allowTouchMove
-          grabCursor
-          className="experience-swiper w-full"
-        >
-          {item.images.map((image, index) => (
-            <SwiperSlide key={`${image}-${index}`}>
-              <AnimatedImage
-                src={image}
-                alt={`${item.category} - ${index + 1}`}
-                reduceMotion={reduceMotion}
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(115,52,228,0.08), rgba(237,38,137,0.06), rgba(255,146,34,0.08))",
+        }}
+      />
 
-        {/* Category Badge */}
-        <span
-          className="pointer-events-none absolute left-3 top-3 z-10 max-w-[calc(100%-24px)] px-3 py-2 font-dm text-[9px] font-semibold uppercase tracking-[0.08em] text-white sm:left-4 sm:top-4"
-          style={{
-            backgroundImage: gradient,
-          }}
+      <div className="relative z-[1] flex h-full flex-col">
+        {/* IMAGE SLIDER */}
+        <div
+          className="shrink-0 overflow-hidden rounded-lg bg-[#F4F5F8]"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
         >
-          {item.category}
-        </span>
+          <Swiper
+            modules={[Autoplay]}
+            onSwiper={(instance) => {
+              swiperRef.current = instance;
+              instance.autoplay?.stop();
+            }}
+            slidesPerView={1}
+            spaceBetween={0}
+            loop={item.images.length > 1}
+            watchSlidesProgress
+            lazyPreloadPrevNext={1}
+            speed={900}
+            autoplay={{
+              delay: 1600,
+              disableOnInteraction: false,
+            }}
+            allowTouchMove
+            grabCursor
+            className="experience-swiper w-full"
+          >
+            {item.images.map((image, index) => (
+              <SwiperSlide key={`${image}-${index}`}>
+                <AnimatedImage
+                  src={image}
+                  alt={`${item.category} - ${index + 1}`}
+                  reduceMotion={reduceMotion}
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        {/* EVENT DETAILS */}
+        <div className="flex flex-1 flex-col px-2 pb-3 pt-4">
+          {/* TITLE */}
+          <h3 className="min-h-[52px] font-manrope text-base font-bold leading-snug text-[#101010] transition-colors duration-300 group-hover:text-[#8734D8] sm:text-lg">
+            {item.title}
+          </h3>
+
+          {/* DESCRIPTION */}
+          <p className="mt-2 line-clamp-3 min-h-[60px] font-dm text-xs leading-relaxed text-[#737D8D] sm:text-sm">
+            {item.description}
+          </p>
+        </div>
       </div>
     </motion.article>
   );
 }
+
 
 // ==========================================
 // MAIN EXPERIENCE COMPONENT

@@ -2,6 +2,7 @@
 
 
 
+import { Link } from "react-router-dom";
 import GradientButton from "../ui/GradientButton";
 import { motion } from "motion/react";
 
@@ -114,7 +115,7 @@ export default function WhoWeAre() {
                 </motion.p>
 
                 <motion.div variants={fadeUp}>
-                  <GradientButton>Get to know us</GradientButton>
+                  <GradientButton href="/contact" >Connect with us</GradientButton>
                 </motion.div>
               </motion.div>
 
@@ -292,7 +293,7 @@ export default function WhoWeAre() {
             </motion.p>
 
             <motion.div variants={fadeUp}>
-              <GradientButton>Lets Create together</GradientButton>
+              <GradientButton href="/contact" >Lets Create together</GradientButton>
             </motion.div>
 
           </div>
