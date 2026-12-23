@@ -122,7 +122,7 @@ export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="w-full overflow-hidden bg-white px-4 py-16 sm:px-8 sm:py-20 lg:px-14">
+    <section className="w-full overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-14">
       <div className="mx-auto w-full max-w-[1440px]">
 
         {/* Heading */}
@@ -148,36 +148,32 @@ export default function Testimonials() {
 
           {/* Testimonial Card */}
           <div
-            className="h-[520px] overflow-hidden rounded-2xl text-center text-white shadow-sm sm:h-[440px] lg:h-[400px]"
+            className="h-auto min-h-[350px] overflow-hidden rounded-2xl text-center text-white shadow-sm lg:h-[400px] lg:min-h-0"
             style={{ background: gradient }}
           >
-            
-<Swiper
-  modules={[Autoplay]}
-  onSwiper={setSwiperInstance}
-  onSlideChange={(swiper) =>
-    setActiveIndex(swiper.realIndex)
-  }
-  slidesPerView={1}
-  loop={true}
-  speed={650}
-  autoplay={{
-    delay: 5000,
-    disableOnInteraction: false,
-    pauseOnMouseEnter: true,
-  }}
-  allowTouchMove={true}
-  touchStartPreventDefault={false}
-  touchMoveStopPropagation={false}
-  nested={true}
-  className="h-full w-full"
->
-
-
+            <Swiper
+              modules={[Autoplay]}
+              onSwiper={setSwiperInstance}
+              onSlideChange={(swiper) =>
+                setActiveIndex(swiper.realIndex)
+              }
+              slidesPerView={1}
+              loop={true}
+              speed={650}
+              autoHeight={true}
+              autoplay={{
+                delay: 5000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              className="w-full lg:h-full"
+            >
               {testimonials.map((item) => (
-                <SwiperSlide key={item.id} className="h-full">
-
-                  <div className="flex h-full w-full flex-col items-center overflow-y-auto overscroll-contain px-8 py-10 sm:px-14 sm:py-10 lg:px-20">
+                <SwiperSlide
+                  key={item.id}
+                  className="h-auto lg:h-full"
+                >
+                  <div className="flex h-auto w-full flex-col items-center justify-center px-7 py-10 sm:px-12 sm:py-12 lg:h-full lg:px-20 lg:py-10">
 
                     {/* Feedback */}
                     <div className="mx-auto w-full max-w-[900px] space-y-4 break-words font-dm text-sm leading-6 text-white/95 sm:space-y-5 sm:text-base sm:leading-7">
@@ -187,7 +183,7 @@ export default function Testimonials() {
                     </div>
 
                     {/* Author */}
-                    <div className="mt-6 flex w-full shrink-0 flex-col items-center pb-2">
+                    <div className="mt-6 flex w-full shrink-0 flex-col items-center">
                       <h3 className="font-manrope text-base font-bold sm:text-lg">
                         {item.name}
                       </h3>
@@ -198,7 +194,6 @@ export default function Testimonials() {
                     </div>
 
                   </div>
-
                 </SwiperSlide>
               ))}
             </Swiper>
