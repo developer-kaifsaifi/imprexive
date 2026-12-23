@@ -151,22 +151,29 @@ export default function Testimonials() {
             className="h-[520px] overflow-hidden rounded-2xl text-center text-white shadow-sm sm:h-[440px] lg:h-[400px]"
             style={{ background: gradient }}
           >
-            <Swiper
-              modules={[Autoplay]}
-              onSwiper={setSwiperInstance}
-              onSlideChange={(swiper) =>
-                setActiveIndex(swiper.realIndex)
-              }
-              slidesPerView={1}
-              loop={true}
-              speed={650}
-              autoplay={{
-                delay: 5000,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-              }}
-              className="h-full w-full"
-            >
+            
+<Swiper
+  modules={[Autoplay]}
+  onSwiper={setSwiperInstance}
+  onSlideChange={(swiper) =>
+    setActiveIndex(swiper.realIndex)
+  }
+  slidesPerView={1}
+  loop={true}
+  speed={650}
+  autoplay={{
+    delay: 5000,
+    disableOnInteraction: false,
+    pauseOnMouseEnter: true,
+  }}
+  allowTouchMove={true}
+  touchStartPreventDefault={false}
+  touchMoveStopPropagation={false}
+  nested={true}
+  className="h-full w-full"
+>
+
+
               {testimonials.map((item) => (
                 <SwiperSlide key={item.id} className="h-full">
 
