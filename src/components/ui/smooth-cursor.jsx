@@ -30,14 +30,12 @@ export default function SmoothCursor({
     stiffness: 900,
     damping: 55,
     mass: 0.2,
-    restDelta: 0.001,
   });
 
   const mouseY = useSpring(0, {
     stiffness: 900,
     damping: 55,
     mass: 0.2,
-    restDelta: 0.001,
   });
 
   const rotation = useSpring(0, {
@@ -55,6 +53,7 @@ export default function SmoothCursor({
   const previousPosition = useRef({ x: 0, y: 0 });
   const frameRef = useRef(null);
   const timeoutRef = useRef(null);
+  const isHovering = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) {
@@ -71,17 +70,21 @@ export default function SmoothCursor({
       const dy = y - previousPosition.current.y;
 
       if (dx !== 0 || dy !== 0) {
-        const angle =
-          Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+        if (!isHovering.current) {
+          const angle =
+            Math.atan2(dy, dx) * (180 / Math.PI) + 90;
 
-        rotation.set(angle);
-        scale.set(0.94);
+          rotation.set(angle);
+          scale.set(0.94);
 
-        clearTimeout(timeoutRef.current);
+          clearTimeout(timeoutRef.current);
 
-        timeoutRef.current = setTimeout(() => {
-          scale.set(1);
-        }, 120);
+          timeoutRef.current = setTimeout(() => {
+            if (!isHovering.current) {
+              scale.set(1);
+            }
+          }, 120);
+        }
       }
 
       previousPosition.current = { x, y };
@@ -99,12 +102,56 @@ export default function SmoothCursor({
       }
     };
 
+    const handleMouseOver = (e) => {
+      const target = e.target.closest(
+        "a, button, input, textarea, select, [role='button'], .link"
+      );
+
+      const hovering = !!target;
+
+      if (hovering === isHovering.current) return;
+
+      isHovering.current = hovering;
+
+      if (hovering) {
+        // Normal mouse pointer diagonal position
+        rotation.set(-45);
+        scale.set(1.12);
+      } else {
+        scale.set(1);
+      }
+    };
+
+    const handleMouseDown = () => {
+      scale.set(0.88);
+    };
+
+    const handleMouseUp = () => {
+      scale.set(isHovering.current ? 1.12 : 1);
+    };
+
+    const handleMouseLeave = () => {
+      isHovering.current = false;
+      scale.set(1);
+    };
+
     window.addEventListener("mousemove", handleMouseMove, {
       passive: true,
     });
 
+    window.addEventListener("mouseover", handleMouseOver);
+    window.addEventListener("mousedown", handleMouseDown);
+    window.addEventListener("mouseup", handleMouseUp);
+
+    document.addEventListener("mouseleave", handleMouseLeave);
+
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseover", handleMouseOver);
+      window.removeEventListener("mousedown", handleMouseDown);
+      window.removeEventListener("mouseup", handleMouseUp);
+
+      document.removeEventListener("mouseleave", handleMouseLeave);
 
       if (frameRef.current !== null) {
         cancelAnimationFrame(frameRef.current);
