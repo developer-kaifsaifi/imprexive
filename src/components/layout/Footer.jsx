@@ -31,17 +31,17 @@ const quickLinks = [
 const socialLinks = [
   {
     name: "Facebook",
-    href: "https://www.facebook.com/p/Imprexive-Marketing-100095526517929/",
+    href: "https://www.facebook.com/",
     icon: FaFacebookF,
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/imprexive_marketing/?hl=en",
+    href: "https://www.instagram.com/",
     icon: FaInstagram,
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/company/imprexive-marketing-solution",
+    href: "https://www.linkedin.com/",
     icon: FaLinkedinIn,
   },
 ];
@@ -104,28 +104,36 @@ export default function Footer() {
               <ArrowUpRight size={15} />
             </a>
 
-            {/* Social Media Icons */}
-            <div className="mt-6 flex items-center gap-3">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
+          {/* Social Media Icons */}
+<div className="mt-6 flex items-center gap-3">
+  {socialLinks.map((social) => {
+    const Icon = social.icon;
 
-                return (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    title={social.name}
-                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/75 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:text-white"
-                    
-                    
-                  >
-                    <Icon size={17} />
-                  </a>
-                );
-              })}
-            </div>
+    return (
+      <a
+        key={social.name}
+        href={social.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={social.name}
+        title={social.name}
+        className="group relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 text-white/75 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:text-white"
+      >
+        {/* Gradient Background */}
+        <span
+          className="absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ background: gradient }}
+        />
+
+        {/* Social Icon */}
+        <Icon
+          size={17}
+          className="relative z-10"
+        />
+      </a>
+    );
+  })}
+</div>
           </div>
 
           {/* Quick Links */}

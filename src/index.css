@@ -81,15 +81,7 @@ html::-webkit-scrollbar-thumb {
 }
 
 
-@media (pointer: fine) {
-  html,
-  body,
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  [role="button"] {
-    cursor: none !important;
-  }
+body,
+body * {
+  cursor: none !important;
 }

@@ -5,7 +5,7 @@ import { Routes, Route } from "react-router-dom";
 
 import LaunchIntro from "./components/ui/LaunchIntro.jsx";
 import ScrollToTop from "./components/ui/ScrollToTop.jsx";
-import CustomCursor from "./components/ui/CustomCursor.jsx";
+import SmoothCursor from "@/components/ui/smooth-cursor";
 import MainLayout from "./MainLayout.jsx";
 import HomePageSkeleton from "./components/layout/HomePageSkeleton.jsx";
 import About from "./components/Pages/About.jsx";
@@ -25,7 +25,7 @@ export default function App() {
     <>
      <LaunchIntro/>
       <ScrollToTop />
-      <CustomCursor />
+      <SmoothCursor />
 
       <Routes>
         {/* Main Website */}

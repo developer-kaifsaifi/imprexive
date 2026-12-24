@@ -41,7 +41,7 @@ const testimonials = [
   },
   {
     id: 4,
-    name: "Atul Sharma",
+    name: "Ravi Kumar",
     company: "RIB",
     logo: "/assets/logos/RIB-Software.svg",
     feedback: [
@@ -127,34 +127,51 @@ export default function Testimonials() {
   // AUTOPLAY ONLY WHEN SECTION IS VISIBLE
   // ==========================================
 
-  useEffect(() => {
-    if (!swiperInstance || !sectionRef.current) return;
+useEffect(() => {
+  if (!swiperInstance || !sectionRef.current) return;
 
-    const section = sectionRef.current;
+  const section = sectionRef.current;
 
-    // Stop autoplay initially
-    swiperInstance.autoplay.stop();
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          swiperInstance.autoplay.start();
-        } else {
-          swiperInstance.autoplay.stop();
-        }
-      },
-      {
-        threshold: 0.2,
-      }
-    );
-
-    observer.observe(section);
-
-    return () => {
-      observer.disconnect();
+  const stopAutoplay = () => {
+    if (
+      !swiperInstance.destroyed &&
+      swiperInstance.autoplay
+    ) {
       swiperInstance.autoplay.stop();
-    };
-  }, [swiperInstance]);
+    }
+  };
+
+  const startAutoplay = () => {
+    if (
+      !swiperInstance.destroyed &&
+      swiperInstance.autoplay
+    ) {
+      swiperInstance.autoplay.start();
+    }
+  };
+
+  stopAutoplay();
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        startAutoplay();
+      } else {
+        stopAutoplay();
+      }
+    },
+    {
+      threshold: 0.2,
+    }
+  );
+
+  observer.observe(section);
+
+  return () => {
+    observer.disconnect();
+    stopAutoplay();
+  };
+}, [swiperInstance]);
 
   return (
     <section
