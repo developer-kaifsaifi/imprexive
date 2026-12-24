@@ -138,11 +138,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="flex flex-col items-center sm:items-end">
-            <h3 className="mb-4 font-manrope text-base font-bold sm:text-lg">
-              Quick Links
-            </h3>
+            
 
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:justify-end">
+            <div className="flex flex-col items-end justify-center gap-x-5 gap-y-2 sm:justify-end">
               {quickLinks.map((link) => (
                 <Link
                   key={link.href}
